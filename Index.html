@@ -1,1 +1,424 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#8065b6">
+    <meta name="description" content="Meu Portal - Organização pessoal, trabalho e tranças.">
+
+    <title>Meu Portal</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>meu portal</h2>
+                <span>organização pessoal</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <span class="nav-label">MENU PRINCIPAL</span>
+
+            <button class="nav-item active" data-view="inicio" type="button">
+                <span>⌂</span>
+                Visão geral
+            </button>
+
+            <button class="nav-item" data-view="agenda" type="button">
+                <span>▦</span>
+                Agenda
+            </button>
+
+            <button class="nav-item" data-view="tarefas" type="button">
+                <span>✓</span>
+                Tarefas
+            </button>
+
+            <span class="nav-label">MINHAS ATIVIDADES</span>
+
+            <button class="nav-item" data-view="trabalho" type="button">
+                <span>▣</span>
+                Trabalho
+            </button>
+
+            <button class="nav-item" data-view="trancas" type="button">
+                <span>✧</span>
+                Tranças
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Seu espaço de organização</span>
+            <strong>Feito com carinho ♡</strong>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-subtitle">SEU ESPAÇO PESSOAL</span>
+                <h1 id="page-title">Visão geral</h1>
+            </div>
+
+            <div class="topbar-date" id="today"></div>
+
+        </header>
+
+
+        <!-- VISÃO GERAL -->
+        <section class="view active" id="view-inicio">
+
+            <div class="welcome">
+                <div>
+                    <span class="welcome-label">BEM-VINDA AO SEU ESPAÇO</span>
+                    <h2>Organize seus dias com leveza.</h2>
+                    <p>Um lugar para acompanhar seus compromissos, tarefas e conquistas.</p>
+                </div>
+                <div class="welcome-decoration">✦</div>
+            </div>
+
+
+            <!-- INDICADORES -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span class="stat-icon">▦</span>
+                    <div>
+                        <small>Compromissos</small>
+                        <h3 id="stat-events">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✓</span>
+                    <div>
+                        <small>Tarefas pendentes</small>
+                        <h3 id="stat-tasks">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">♡</span>
+                    <div>
+                        <small>Próximo compromisso</small>
+                        <h3 id="stat-next">Nenhum</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- O CALENDÁRIO MENSAL SERÁ INSERIDO AQUI PELO APP.JS -->
+
+
+            <!-- PRÓXIMOS COMPROMISSOS -->
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">ACOMPANHAMENTO</span>
+                        <h2>Próximos compromissos</h2>
+                    </div>
+
+                    <button class="text-button" type="button" data-view="agenda">
+                        Ver agenda →
+                    </button>
+                </div>
+
+                <div id="upcoming">
+                    <p class="empty-message">Seus próximos compromissos aparecerão aqui.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AGENDA -->
+        <section class="view" id="view-agenda">
+
+            <div class="page-intro">
+                <span class="section-subtitle">ORGANIZE SEUS HORÁRIOS</span>
+                <h2>Minha agenda</h2>
+                <p>Cadastre e acompanhe seus compromissos.</p>
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Novo compromisso</h2>
+                        <p>Preencha os dados abaixo.</p>
+                    </div>
+                </div>
+
+                <form id="event-form">
+
+                    <div class="form-group">
+                        <label for="event-title">Nome do compromisso</label>
+                        <input
+                            type="text"
+                            id="event-title"
+                            name="title"
+                            placeholder="Ex.: Consulta, reunião..."
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="event-category">Categoria</label>
+
+                            <select id="event-category" name="category" required>
+                                <option value="Pessoal">Pessoal</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Tranças">Tranças</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-date">Data</label>
+                            <input
+                                type="date"
+                                id="event-date"
+                                name="event_date"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="event-time">Horário inicial</label>
+                            <input
+                                type="time"
+                                id="event-time"
+                                name="event_time"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-end-time">Horário final</label>
+                            <input
+                                type="time"
+                                id="event-end-time"
+                                name="event_end_time"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="event-person">Pessoa / Local</label>
+                        <input
+                            type="text"
+                            id="event-person"
+                            name="person"
+                            placeholder="Pessoa ou local do compromisso"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="event-notes">Observações</label>
+                        <textarea
+                            id="event-notes"
+                            name="notes"
+                            rows="3"
+                            placeholder="Informações adicionais..."
+                        ></textarea>
+                    </div>
+
+
+                    <button class="primary-button" type="submit">
+                        + Salvar compromisso
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Todos os compromissos</h2>
+                </div>
+
+                <div id="event-list">
+                    <p class="empty-message">Nenhum compromisso cadastrado.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TAREFAS -->
+        <section class="view" id="view-tarefas">
+
+            <div class="page-intro">
+                <span class="section-subtitle">ORGANIZE SUAS ATIVIDADES</span>
+                <h2>Minhas tarefas</h2>
+                <p>Acompanhe o que precisa ser feito.</p>
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Adicionar tarefa</h2>
+                </div>
+
+                <form id="task-form">
+
+                    <div class="form-group">
+                        <label for="task-title">O que precisa fazer?</label>
+
+                        <input
+                            type="text"
+                            id="task-title"
+                            name="title"
+                            placeholder="Digite uma tarefa..."
+                            required
+                        >
+                    </div>
+
+                    <button class="primary-button" type="submit">
+                        + Adicionar tarefa
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Lista de tarefas</h2>
+                </div>
+
+                <div id="task-list">
+                    <p class="empty-message">Nenhuma tarefa cadastrada.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRABALHO -->
+        <section class="view" id="view-trabalho">
+
+            <div class="page-intro">
+                <span class="section-subtitle">ROTINA PROFISSIONAL</span>
+                <h2>Meu trabalho</h2>
+                <p>Organize seus horários e compromissos profissionais.</p>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Compromissos de trabalho</h2>
+                        <p>Seus registros profissionais aparecerão aqui.</p>
+                    </div>
+                </div>
+
+                <div id="work-list">
+                    <p class="empty-message">
+                        Nenhum compromisso de trabalho cadastrado.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANÇAS -->
+        <section class="view" id="view-trancas">
+
+            <div class="page-intro">
+                <span class="section-subtitle">ALUH BRAIDES</span>
+                <h2>Meu trabalho com tranças</h2>
+                <p>Organize seus atendimentos e horários.</p>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Agenda de atendimentos</h2>
+                        <p>Acompanhe seus compromissos como trancista.</p>
+                    </div>
+                </div>
+
+                <div id="braids-list">
+                    <p class="empty-message">
+                        Nenhum atendimento cadastrado.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="main-footer">
+            <p>Meu Portal · Organização pessoal ♡</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MENSAGENS DO SISTEMA -->
+<div id="toast" class="toast"></div>
+
+
+<!-- BIBLIOTECAS E ARQUIVOS JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="assets/js/supabase-config.js"></script>
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
+
